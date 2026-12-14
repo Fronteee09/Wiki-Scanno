@@ -1,377 +1,374 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="WikiScanno: l'enciclopedia non ufficiale, ironica e illustrata di Scanno tra storia, foto, indicazioni, meme e community.">
-  <meta name="theme-color" content="#3f3f46">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="WikiScanno">
-  <title>WikiScanno — Il Borgo, il Lago & la Lore</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WikiScanno — Hub, Storia & Meme</title>
 
-  <!-- Font Google: Fraunces (editoriale/storico) e Plus Jakarta Sans (pulito/moderno) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Favicon e icone app/PWA -->
+  <link rel="icon" type="image/png" href="wikiscannologo.png" />
+  <link rel="shortcut icon" type="image/png" href="wikiscannologo.png" />
+  <link rel="apple-touch-icon" href="wikiscannologo.png" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brick: {
-              dark: '#382115',
-              base: '#5c3824',
-              warm: '#73462d',
-              mortar: '#2b180e',
-            },
-            parchment: {
-              light: '#fbf6ee',
-              cream: '#f3e8d6',
-              border: '#d6be9c',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <meta name="theme-color" content="#3a3d42" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WikiScanno" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       1. SFONDO GRIGIO MODERNO CON ONDULAZIONE FLUIDA (ZERO LAG - SOLO CSS GPU)
-       Utilizza gradienti leggeri e trasformazioni 3D accelerate via hardware
-       ========================================================================== */
-    body {
+    :root {
+      --bg-base: #3c3f44;
+      --card-bg: rgba(247, 245, 242, 0.94);
+      --card-border: rgba(255, 255, 255, 0.65);
+      --text-main: #232528;
+      --text-muted: #5f6368;
+      --accent: #3d6b52;
+      --accent-soft: rgba(61, 107, 82, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
       overflow-x: hidden;
-      background-color: #27272a;
-      background-image: linear-gradient(135deg, #27272a 0%, #3f3f46 48%, #52525b 100%);
     }
 
-    .gray-wave-bg {
+    /* Sfondo grigio ondulato in puro CSS (accelerato GPU, zero lag) */
+    .wave-bg {
       position: fixed;
-      inset: 0;
-      z-index: 1;
+      inset: -40%;
+      z-index: 0;
       pointer-events: none;
-      overflow: hidden;
-      background: linear-gradient(125deg, #1f2023 0%, #36383e 45%, #4b4e57 75%, #2b2d32 100%);
-      background-size: 200% 200%;
-      animation: gradientFlow 16s ease-in-out infinite;
-    }
-
-    /* Onde grigie morbide in puro CSS (nessun filter: blur pesante) */
-    .gray-wave {
-      position: absolute;
-      left: -25%;
-      width: 150%;
-      height: 58%;
-      border-radius: 44% 56% 48% 52% / 55% 45% 55% 45%;
+      background:
+        radial-gradient(circle at 25% 30%, rgba(165, 170, 178, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 75% 70%, rgba(95, 100, 108, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 60% 25%, rgba(200, 204, 210, 0.22) 0%, transparent 45%),
+        linear-gradient(135deg, #2e3136 0%, #4b4f56 48%, #34373c 100%);
+      animation: greyWave 16s ease-in-out infinite alternate;
       will-change: transform;
-      pointer-events: none;
     }
 
-    .gray-wave-top {
-      top: -22%;
-      background: radial-gradient(ellipse at center, rgba(212, 212, 216, 0.16) 0%, rgba(161, 161, 170, 0.05) 55%, transparent 75%);
-      animation: waveFloatTop 12s ease-in-out infinite alternate;
+    .wave-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 65%);
+      animation: greyWaveSecond 22s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
-    .gray-wave-bottom {
-      bottom: -24%;
-      background: radial-gradient(ellipse at center, rgba(161, 161, 170, 0.18) 0%, rgba(113, 113, 122, 0.06) 55%, transparent 75%);
-      animation: waveFloatBottom 14s ease-in-out infinite alternate;
+    @keyframes greyWave {
+      0% {
+        transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(3%, 2%, 0) scale(1.06) rotate(2deg);
+      }
+      100% {
+        transform: translate3d(-2%, 4%, 0) scale(1.02) rotate(-1.5deg);
+      }
     }
 
-    @keyframes gradientFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    @keyframes greyWaveSecond {
+      0% {
+        transform: translate3d(5%, -4%, 0) scale(1.05);
+      }
+      100% {
+        transform: translate3d(-5%, 3%, 0) scale(0.98);
+      }
     }
 
-    @keyframes waveFloatTop {
-      0% { transform: translate3d(-4%, -2%, 0) rotate(-2deg) scale(1); }
-      100% { transform: translate3d(4%, 4%, 0) rotate(2deg) scale(1.06); }
+    /* Contenitore principale centrato e adattivo */
+    .page-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    @keyframes waveFloatBottom {
-      0% { transform: translate3d(4%, 3%, 0) rotate(2deg) scale(1.04); }
-      100% { transform: translate3d(-4%, -3%, 0) rotate(-2deg) scale(0.98); }
+    /* Box centrale */
+    .hub-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 26px 22px 22px;
+      box-shadow:
+        0 24px 50px rgba(0, 0, 0, 0.34),
+        0 4px 12px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* ==========================================================================
-       2. EFFETTI CARD CENTRALE E PULSANTI TATTILI
-       ========================================================================== */
-    .central-box {
-      background: linear-gradient(165deg, rgba(251, 246, 238, 0.96) 0%, rgba(242, 230, 211, 0.94) 100%);
-      border: 2px solid rgba(214, 190, 156, 0.85);
-      box-shadow: 
-        0 25px 50px -12px rgba(9, 9, 11, 0.55),
-        0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .nav-card {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), 
-                  box-shadow 0.2s ease, 
-                  background-color 0.2s ease,
-                  border-color 0.2s ease;
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
     }
 
-    .nav-card:hover {
+    .logo-wrap {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1.5px solid rgba(35, 37, 40, 0.1);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Lista collegamenti nel box */
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid rgba(35, 37, 40, 0.08);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition:
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+    }
+
+    .nav-item:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 20px -6px rgba(39, 39, 42, 0.18);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.09);
+      border-color: rgba(61, 107, 82, 0.35);
     }
 
-    .nav-card:active {
-      transform: scale(0.98);
+    .nav-item:active {
+      transform: scale(0.985);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .icon-account { background: rgba(61, 107, 82, 0.14); }
+    .icon-wiki    { background: rgba(58, 99, 145, 0.14); }
+    .icon-voci    { background: rgba(176, 112, 42, 0.15); }
+    .icon-comm    { background: rgba(138, 68, 126, 0.14); }
+
+    .nav-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-title {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .nav-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-arrow {
+      color: #8a8f98;
+      font-size: 1.1rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item:hover .nav-arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 380px) {
+      .hub-card {
+        padding: 22px 16px 18px;
+        border-radius: 24px;
+      }
+
+      .logo-wrap {
+        width: 68px;
+        height: 68px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav-item {
+        padding: 12px;
+        gap: 11px;
+      }
+
+      .icon-box {
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
+      }
     }
   </style>
 </head>
-<body class="font-sans text-stone-800 antialiased selection:bg-amber-800 selection:text-amber-50 flex flex-col items-center justify-center min-h-[100dvh] p-4 sm:p-6">
+<body>
 
-  <!-- SFONDO GRIGIO MODERNO CHE ONDULA DOLCEMENTE (LEGGERO E FLUIDO) -->
-  <div class="gray-wave-bg" aria-hidden="true">
-    <div class="gray-wave gray-wave-top"></div>
-    <div class="gray-wave gray-wave-bottom"></div>
-  </div>
+  <div class="wave-bg" aria-hidden="true"></div>
 
-  <!-- CONTENITORE PRINCIPALE CENTRATO (PERFETTO SU MOBILE E DESKTOP) -->
-  <main class="relative z-20 w-full max-w-md mx-auto my-auto">
-    <div class="central-box rounded-3xl p-5 sm:p-7">
-
-      <!-- Intestazione WikiScanno -->
-      <header class="text-center mb-6">
-        <!-- Stemma / Icona illustrata del Borgo & Lago -->
-        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-900 to-stone-900 text-amber-100 shadow-lg mb-3 border border-amber-700/40 relative">
-          <!-- Illustrazione SVG: Montagne + Lago a forma di cuore -->
-          <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Montagne abruzzesi -->
-            <path d="M4 32L16 14L25 26L33 16L44 32H4Z" fill="#d97706" fill-opacity="0.35" stroke="#fcd34d" stroke-width="2" stroke-linejoin="round"/>
-            <!-- Lago di Scanno stilizzato a cuore -->
-            <path d="M24 41C24 41 14 35.2 14 29.5C14 26.8 16.1 25 18.6 25C20.4 25 22 26 24 27.8C26 26 27.6 25 29.4 25C31.9 25 34 26.8 34 29.5C34 35.2 24 41 24 41Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
-          </svg>
-          <span class="absolute -bottom-1.5 -right-1.5 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow uppercase tracking-wider">
-            PWA
-          </span>
+  <main class="page-wrap">
+    <section class="hub-card" aria-label="Menu principale WikiScanno">
+      <header class="header">
+        <div class="logo-wrap">
+          <img src="wikiscannologo.png" alt="Logo WikiScanno" />
         </div>
-
-        <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-          WikiScanno
-        </h1>
-        <p class="text-xs sm:text-sm text-stone-600 font-medium mt-1.5 leading-relaxed">
-          L’enciclopedia non ufficiale del borgo: storia, foto, indicazioni, meme e chiacchiere di paese.
-        </p>
+        <div class="badge">Scanno • PWA</div>
+        <h1>Wiki<span>Scanno</span></h1>
+        <p class="subtitle">Storia, foto, indicazioni e meme dal cuore d'Abruzzo</p>
       </header>
 
-      <!-- MENU DI NAVIGAZIONE PRINCIPALE (4 SEZIONI) -->
-      <nav aria-label="Menu principale di WikiScanno" class="grid grid-cols-1 gap-3">
-
-        <!-- 1. ACCOUNT -->
-        <a href="account.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-amber-700/40">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center group-hover:bg-amber-800 group-hover:text-amber-50 transition-colors">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between">
-              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-amber-900 transition-colors">
-                Account
-              </span>
-              <span class="text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </div>
-            <p class="text-xs text-stone-600 truncate">
-              Profilo, scatti salvati e badge scannese
-            </p>
-          </div>
+      <nav class="nav-list" aria-label="Sezioni principali">
+        <a href="account.html" class="nav-item">
+          <span class="icon-box icon-account" aria-hidden="true">👤</span>
+          <span class="nav-text">
+            <span class="nav-title">account</span>
+            <span class="nav-desc">Profilo, accesso con nickname e preferenze</span>
+          </span>
+          <span class="nav-arrow" aria-hidden="true">›</span>
         </a>
 
-        <!-- 2. WIKI -->
-        <a href="pagine.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-emerald-700/40">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-emerald-50 transition-colors">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-              <path d="M8 7h6"/>
-              <path d="M8 11h8"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between">
-              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-emerald-900 transition-colors">
-                Wiki
-              </span>
-              <span class="text-stone-400 group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </div>
-            <p class="text-xs text-stone-600 truncate">
-              Storia, info utili, indicazioni e botteghe
-            </p>
-          </div>
+        <a href="pagine.html" class="nav-item">
+          <span class="icon-box icon-wiki" aria-hidden="true">📖</span>
+          <span class="nav-text">
+            <span class="nav-title">wiki</span>
+            <span class="nav-desc">Schede, storia, foto, info e negozi del borgo</span>
+          </span>
+          <span class="nav-arrow" aria-hidden="true">›</span>
         </a>
 
-        <!-- 3. VOCI E STORIE -->
-        <a href="vociestorie.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-orange-700/40">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-orange-100 text-orange-900 flex items-center justify-center group-hover:bg-orange-800 group-hover:text-orange-50 transition-colors">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
-              <circle cx="12" cy="13" r="3"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between">
-              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-orange-900 transition-colors">
-                Voci e Storie
-              </span>
-              <span class="text-stone-400 group-hover:text-orange-800 group-hover:translate-x-0.5 transition-all">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </div>
-            <p class="text-xs text-stone-600 truncate">
-              Galleria foto, leggende, curiosità e aneddoti
-            </p>
-          </div>
+        <a href="vociestorie.html" class="nav-item">
+          <span class="icon-box icon-voci" aria-hidden="true">🎙️</span>
+          <span class="nav-text">
+            <span class="nav-title">voci e storie</span>
+            <span class="nav-desc">Racconti, leggende, curiosità e momenti locali</span>
+          </span>
+          <span class="nav-arrow" aria-hidden="true">›</span>
         </a>
 
-        <!-- 4. COMMUNITY -->
-        <a href="community.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-rose-700/40">
-          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-rose-100 text-rose-900 flex items-center justify-center group-hover:bg-rose-800 group-hover:text-rose-50 transition-colors">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              <path d="M8 10h.01"/>
-              <path d="M12 10h.01"/>
-              <path d="M16 10h.01"/>
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between">
-              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-rose-900 transition-colors">
-                Community
-              </span>
-              <span class="text-stone-400 group-hover:text-rose-800 group-hover:translate-x-0.5 transition-all">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-              </span>
-            </div>
-            <p class="text-xs text-stone-600 truncate">
-              Meme, thread e “idee per il logo del negozio...”
-            </p>
-          </div>
+        <a href="community.html" class="nav-item">
+          <span class="icon-box icon-comm" aria-hidden="true">💬</span>
+          <span class="nav-text">
+            <span class="nav-title">community</span>
+            <span class="nav-desc">Meme, idee loghi negozi e thread stile Reddit</span>
+          </span>
+          <span class="nav-arrow" aria-hidden="true">›</span>
         </a>
-
       </nav>
 
-      <!-- Footer del Box Centrale + Pulsante Installazione PWA -->
-      <footer class="mt-6 pt-4 border-t border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
-        <span class="flex items-center gap-1.5 font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-          Scanno (AQ) • 1.050 m s.l.m.
-        </span>
-
-        <!-- Bottone installa app (visibile o cliccabile per istruzioni PWA) -->
-        <button id="installPwaBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 font-semibold transition-colors">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
-          </svg>
-          <span>Installa App</span>
-        </button>
-      </footer>
-
-    </div>
+      <p class="footer-note">Puoi aggiungere WikiScanno alla schermata Home</p>
+    </section>
   </main>
 
-  <!-- Toast / Messaggio informativo per installazione PWA (senza alert()) -->
-  <div id="pwaToast" role="status" aria-live="polite" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm bg-stone-900 text-amber-50 px-4 py-3 rounded-2xl shadow-2xl border border-amber-700/50 text-xs leading-relaxed hidden transition-opacity duration-300">
-    <div class="flex items-start justify-between gap-3">
-      <p id="pwaToastText">
-        Per installare <strong>WikiScanno</strong> sul telefono: apri il menu del browser e tocca <em>"Aggiungi a schermata Home"</em>.
-      </p>
-      <button id="closeToastBtn" type="button" class="text-amber-300 hover:text-white font-bold p-1" aria-label="Chiudi avviso">✕</button>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       JAVASCRIPT: CONFIGURAZIONE PWA
-       ========================================================================== -->
-  <script>
-    /**
-     * PREDISPOSIZIONE PWA (MANIFEST DINAMICO + PROMPT INSTALLAZIONE)
-     * Genera automaticamente il manifest JSON di WikiScanno e gestisce
-     * l'evento beforeinstallprompt senza errori se testato in locale.
-     */
-    (function setupPwaExperience() {
-      // Creazione Manifest Web App inline per renderlo subito riconoscibile
-      const manifestData = {
-        name: "WikiScanno",
-        short_name: "WikiScanno",
-        description: "Storia, foto, indicazioni, meme e community di Scanno.",
-        start_url: "./index.html",
-        display: "standalone",
-        background_color: "#27272a",
-        theme_color: "#3f3f46",
-        orientation: "portrait-primary",
-        icons: [
-          {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%2327272a'/%3E%3Cpath d='M96 146C96 146 52 118 52 90C52 76 62 66 74 66C83 66 90 71 96 80C102 71 109 66 118 66C130 66 140 76 140 90C140 118 96 146 96 146Z' fill='%2338bdf8'/%3E%3C/svg%3E",
-            sizes: "192x192",
-            type: "image/svg+xml"
-          }
-        ]
-      };
-
-      try {
-        const stringManifest = JSON.stringify(manifestData);
-        const blob = new Blob([stringManifest], { type: 'application/json' });
-        const manifestURL = URL.createObjectURL(blob);
-        const linkEl = document.createElement('link');
-        linkEl.rel = 'manifest';
-        linkEl.href = manifestURL;
-        document.head.appendChild(linkEl);
-      } catch (err) {
-        console.warn('Manifest dinamico non supportato in questo contesto:', err);
-      }
-
-      // Gestione pulsante Installa App
-      let deferredPrompt = null;
-      const installBtn = document.getElementById('installPwaBtn');
-      const toast = document.getElementById('pwaToast');
-      const closeToastBtn = document.getElementById('closeToastBtn');
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-      });
-
-      if (installBtn) {
-        installBtn.addEventListener('click', async () => {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
-          } else if (toast) {
-            toast.classList.remove('hidden');
-          }
-        });
-      }
-
-      if (closeToastBtn && toast) {
-        closeToastBtn.addEventListener('click', () => {
-          toast.classList.add('hidden');
-        });
-      }
-    })();
-  </script>
 </body>
 </html>
