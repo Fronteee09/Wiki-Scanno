@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description" content="WikiScanno: l'enciclopedia non ufficiale, ironica e illustrata di Scanno tra storia, foto, indicazioni, meme e community.">
+  <meta name="theme-color" content="#3b2316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="WikiScanno">
+  <title>WikiScanno — Il Borgo, il Lago & la Lore</title>
+
+  <!-- Font Google: Fraunces (editoriale/storico) e Plus Jakarta Sans (pulito/moderno) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brick: {
+              dark: '#382115',
+              base: '#5c3824',
+              warm: '#73462d',
+              mortar: '#2b180e',
+            },
+            parchment: {
+              light: '#fbf6ee',
+              cream: '#f3e8d6',
+              border: '#d6be9c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       1. PARETE DI MATTONI MARRONCINI ANTICHI, ROVINATI, STONDATI E SFOCATI
+       Livello dedicato con deformazione organica SVG (feDisplacementMap),
+       angoli molto stondati, sbrecciature e blur atmosferico di profondità
+       ========================================================================== */
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: #3a2114;
+    }
+
+    .worn-brick-wall {
+      position: fixed;
+      inset: -24px; /* Margine extra per nascondere i bordi del blur */
+      z-index: 1;
+      pointer-events: none;
+      background-color: #3f2416;
+      background-image:
+        radial-gradient(circle at 50% 35%, rgba(255, 218, 175, 0.16) 0%, rgba(16, 8, 4, 0.68) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='116' viewBox='0 0 220 116'%3E%3Cdefs%3E%3C!-- Filtro per sbrecciare e irregolarizzare i bordi dei mattoni antichi --%3E%3Cfilter id='weatheredEdge' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.065' numOctaves='4' seed='12' result='noise'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='6.5' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C!-- Filtro grana porosa e macchie del tempo --%3E%3Cfilter id='stoneGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.18  0 0 0 0 0.09  0 0 0 0 0.04  0 0 0 0.28 0'/%3E%3C/filter%3E%3C/defs%3E%3C!-- Malta antica irregolare e polverosa --%3E%3Crect width='220' height='116' fill='%2328160d'/%3E%3Cg filter='url(%23weatheredEdge)'%3E%3C!-- Fila 1: Mattone Sinistra molto stondato e consumato --%3E%3Crect x='5' y='5' width='100' height='48' rx='14' ry='14' fill='%23694028'/%3E%3Crect x='9' y='8' width='90' height='10' rx='6' fill='%23855436' opacity='0.55'/%3E%3Crect x='8' y='41' width='92' height='10' rx='6' fill='%233d2213' opacity='0.65'/%3E%3C!-- Sbrecciatura/erosione --%3E%3Cellipse cx='28' cy='18' rx='9' ry='5' fill='%234f2e1b' opacity='0.6'/%3E%3Cellipse cx='84' cy='38' rx='11' ry='6' fill='%233a2012' opacity='0.55'/%3E%3C!-- Fila 1: Mattone Destra --%3E%3Crect x='115' y='6' width='99' height='47' rx='15' ry='15' fill='%235b3621'/%3E%3Crect x='120' y='9' width='88' height='9' rx='5' fill='%23784a2f' opacity='0.5'/%3E%3Crect x='119' y='40' width='90' height='10' rx='6' fill='%23331b0e' opacity='0.65'/%3E%3Cellipse cx='162' cy='26' rx='14' ry='7' fill='%234a2b19' opacity='0.45'/%3E%3C!-- Fila 2: Mezzo Mattone Sinistra --%3E%3Crect x='-50' y='63' width='100' height='47' rx='14' ry='14' fill='%23603923'/%3E%3Crect x='-45' y='66' width='90' height='9' rx='5' fill='%237d4d31' opacity='0.5'/%3E%3C!-- Fila 2: Mattone Centrale Sfalsato --%3E%3Crect x='60' y='62' width='101' height='49' rx='16' ry='16' fill='%2370442b'/%3E%3Crect x='65' y='65' width='90' height='10' rx='6' fill='%238f5a3b' opacity='0.55'/%3E%3Crect x='64' y='98' width='92' height='10' rx='6' fill='%233b2012' opacity='0.65'/%3E%3Cellipse cx='115' cy='85' rx='13' ry='6' fill='%2352301c' opacity='0.5'/%3E%3C!-- Fila 2: Mezzo Mattone Destra --%3E%3Crect x='171' y='63' width='99' height='47' rx='14' ry='14' fill='%23593420'/%3E%3Crect x='175' y='66' width='88' height='9' rx='5' fill='%2375472d' opacity='0.5'/%3E%3C/g%3E%3C!-- Grana porosa sovrapposta --%3E%3Crect width='220' height='116' filter='url(%23stoneGrain)'/%3E%3C/svg%3E");
+      background-size: cover, 220px 116px;
+      /* Effetto sfocato morbido (depth-of-field) che stacca il box centrale */
+      filter: blur(2.6px) contrast(0.96) brightness(0.94);
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       2. STRATI DI NEBBIA IN SCORRIMENTO (ATMOSFERA BORGO DI MONTAGNA)
+       ========================================================================== */
+    .fog-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .fog-stream {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      display: flex;
+      will-change: transform;
+    }
+
+    .fog-stream-slow {
+      animation: fogDrift 46s linear infinite;
+      opacity: 0.55;
+    }
+
+    .fog-stream-fast {
+      animation: fogDriftReverse 32s linear infinite;
+      opacity: 0.42;
+    }
+
+    @keyframes fogDrift {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes fogDriftReverse {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* ==========================================================================
+       3. CANVAS PER LE FOGLIE DISEGNATE CHE CADONO E OSCILLANO
+       ========================================================================== */
+    #leavesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       4. EFFETTI CARD CENTRALE E PULSANTI TATTILI
+       ========================================================================== */
+    .central-box {
+      background: linear-gradient(165deg, rgba(251, 246, 238, 0.94) 0%, rgba(242, 230, 211, 0.91) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(214, 190, 156, 0.85);
+      box-shadow: 
+        0 25px 50px -12px rgba(20, 10, 4, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+    }
+
+    .nav-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), 
+                  box-shadow 0.2s ease, 
+                  background-color 0.2s ease,
+                  border-color 0.2s ease;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -6px rgba(61, 35, 21, 0.22);
+    }
+
+    .nav-card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="font-sans text-stone-800 antialiased selection:bg-amber-800 selection:text-amber-50 flex flex-col items-center justify-center min-h-[100dvh] p-4 sm:p-6">
+
+  <!-- SFONDO PARETE DI MATTONI ANTICHI, CONSUMATI E SFOCATI -->
+  <div class="worn-brick-wall" aria-hidden="true"></div>
+
+  <!-- STRATO ATMOSFERICO 1: NEBBIA DISEGNATA CHE SCORRE SUI MATTONI -->
+  <div class="fog-layer" aria-hidden="true">
+    <!-- Banchi di nebbia alti e morbidi -->
+    <div class="fog-stream fog-stream-slow">
+      <svg class="w-1/2 h-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="mist1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7efe4" stop-opacity="0.45"/>
+            <stop offset="60%" stop-color="#e8dccb" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#e8dccb" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="220" cy="180" rx="340" ry="130" fill="url(#mist1)"/>
+        <ellipse cx="750" cy="420" rx="380" ry="150" fill="url(#mist1)"/>
+        <ellipse cx="520" cy="110" rx="290" ry="100" fill="url(#mist1)"/>
+      </svg>
+      <svg class="w-1/2 h-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <ellipse cx="220" cy="180" rx="340" ry="130" fill="url(#mist1)"/>
+        <ellipse cx="750" cy="420" rx="380" ry="150" fill="url(#mist1)"/>
+        <ellipse cx="520" cy="110" rx="290" ry="100" fill="url(#mist1)"/>
+      </svg>
+    </div>
+
+    <!-- Banchi di nebbia bassi (effetto vallata del Lago di Scanno) -->
+    <div class="fog-stream fog-stream-fast">
+      <svg class="w-1/2 h-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <defs>
+          <radialGradient id="mist2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffaf2" stop-opacity="0.38"/>
+            <stop offset="70%" stop-color="#dfd1be" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#dfd1be" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="180" cy="510" rx="360" ry="120" fill="url(#mist2)"/>
+        <ellipse cx="680" cy="260" rx="320" ry="110" fill="url(#mist2)"/>
+        <ellipse cx="890" cy="530" rx="300" ry="115" fill="url(#mist2)"/>
+      </svg>
+      <svg class="w-1/2 h-full" viewBox="0 0 1000 600" preserveAspectRatio="none">
+        <ellipse cx="180" cy="510" rx="360" ry="120" fill="url(#mist2)"/>
+        <ellipse cx="680" cy="260" rx="320" ry="110" fill="url(#mist2)"/>
+        <ellipse cx="890" cy="530" rx="300" ry="115" fill="url(#mist2)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- STRATO ATMOSFERICO 2: FOGLIE DISEGNATE CHE CADONO -->
+  <canvas id="leavesCanvas" aria-hidden="true"></canvas>
+
+  <!-- CONTENITORE PRINCIPALE CENTRATO (PERFETTO SU MOBILE E DESKTOP) -->
+  <main class="relative z-20 w-full max-w-md mx-auto my-auto">
+    <div class="central-box rounded-3xl p-5 sm:p-7">
+
+      <!-- Intestazione WikiScanno -->
+      <header class="text-center mb-6">
+        <!-- Stemma / Icona illustrata del Borgo & Lago -->
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-900 to-stone-900 text-amber-100 shadow-lg mb-3 border border-amber-700/40 relative">
+          <!-- Illustrazione SVG: Montagne + Lago a forma di cuore -->
+          <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Montagne abruzzesi -->
+            <path d="M4 32L16 14L25 26L33 16L44 32H4Z" fill="#d97706" fill-opacity="0.35" stroke="#fcd34d" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Lago di Scanno stilizzato a cuore -->
+            <path d="M24 41C24 41 14 35.2 14 29.5C14 26.8 16.1 25 18.6 25C20.4 25 22 26 24 27.8C26 26 27.6 25 29.4 25C31.9 25 34 26.8 34 29.5C34 35.2 24 41 24 41Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.6"/>
+          </svg>
+          <span class="absolute -bottom-1.5 -right-1.5 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow uppercase tracking-wider">
+            PWA
+          </span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
+          WikiScanno
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-600 font-medium mt-1.5 leading-relaxed">
+          L’enciclopedia non ufficiale del borgo: storia, foto, indicazioni, meme e chiacchiere di paese.
+        </p>
+      </header>
+
+      <!-- MENU DI NAVIGAZIONE PRINCIPALE (4 SEZIONI) -->
+      <nav aria-label="Menu principale di WikiScanno" class="grid grid-cols-1 gap-3">
+
+        <!-- 1. ACCOUNT -->
+        <a href="account.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-amber-700/40">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center group-hover:bg-amber-800 group-hover:text-amber-50 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-amber-900 transition-colors">
+                Account
+              </span>
+              <span class="text-stone-400 group-hover:text-amber-800 group-hover:translate-x-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 truncate">
+              Profilo, scatti salvati e badge scannese
+            </p>
+          </div>
+        </a>
+
+        <!-- 2. WIKI -->
+        <a href="pagine.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-emerald-700/40">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-emerald-100 text-emerald-900 flex items-center justify-center group-hover:bg-emerald-800 group-hover:text-emerald-50 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              <path d="M8 7h6"/>
+              <path d="M8 11h8"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-emerald-900 transition-colors">
+                Wiki
+              </span>
+              <span class="text-stone-400 group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 truncate">
+              Storia, info utili, indicazioni e botteghe
+            </p>
+          </div>
+        </a>
+
+        <!-- 3. VOCI E STORIE -->
+        <a href="vociestorie.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-orange-700/40">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-orange-100 text-orange-900 flex items-center justify-center group-hover:bg-orange-800 group-hover:text-orange-50 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-orange-900 transition-colors">
+                Voci e Storie
+              </span>
+              <span class="text-stone-400 group-hover:text-orange-800 group-hover:translate-x-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 truncate">
+              Galleria foto, leggende, curiosità e aneddoti
+            </p>
+          </div>
+        </a>
+
+        <!-- 4. COMMUNITY -->
+        <a href="community.html" class="nav-card group flex items-center gap-4 p-3.5 sm:p-4 rounded-2xl bg-white/80 hover:bg-white border border-amber-900/15 hover:border-rose-700/40">
+          <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-rose-100 text-rose-900 flex items-center justify-center group-hover:bg-rose-800 group-hover:text-rose-50 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h.01"/>
+              <path d="M12 10h.01"/>
+              <path d="M16 10h.01"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-serif font-bold text-lg text-stone-900 group-hover:text-rose-900 transition-colors">
+                Community
+              </span>
+              <span class="text-stone-400 group-hover:text-rose-800 group-hover:translate-x-0.5 transition-all">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </span>
+            </div>
+            <p class="text-xs text-stone-600 truncate">
+              Meme, thread e “idee per il logo del negozio...”
+            </p>
+          </div>
+        </a>
+
+      </nav>
+
+      <!-- Footer del Box Centrale + Pulsante Installazione PWA -->
+      <footer class="mt-6 pt-4 border-t border-amber-900/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
+        <span class="flex items-center gap-1.5 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
+          Scanno (AQ) • 1.050 m s.l.m.
+        </span>
+
+        <!-- Bottone installa app (visibile o cliccabile per istruzioni PWA) -->
+        <button id="installPwaBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 font-semibold transition-colors">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Installa App</span>
+        </button>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- Toast / Messaggio informativo per installazione PWA (senza alert()) -->
+  <div id="pwaToast" role="status" aria-live="polite" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm bg-stone-900 text-amber-50 px-4 py-3 rounded-2xl shadow-2xl border border-amber-700/50 text-xs leading-relaxed hidden transition-opacity duration-300">
+    <div class="flex items-start justify-between gap-3">
+      <p id="pwaToastText">
+        Per installare <strong>WikiScanno</strong> sul telefono: apri il menu del browser e tocca <em>"Aggiungi a schermata Home"</em>.
+      </p>
+      <button id="closeToastBtn" type="button" class="text-amber-300 hover:text-white font-bold p-1" aria-label="Chiudi avviso">✕</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: DISEGNO ANIMATO DELLE FOGLIE + CONFIGURAZIONE PWA
+       ========================================================================== -->
+  <script>
+    /**
+     * 1. ANIMAZIONE FOGLIE VERDI DISEGNATE SU CANVAS
+     * Disegna foglie verdi naturali (verde bosco, muschio, oliva, salvia) con nervature
+     * e picciolo, distribuite su corsie orizzontali e fasi verticali sfalsate affinché
+     * cadano di continuo in modo sparso e individuale, senza mai raggrupparsi.
+     */
+    (function initFallingLeaves() {
+      const canvas = document.getElementById('leavesCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let leaves = [];
+
+      // Palette di verdi naturali (faggi e boschi del Parco Nazionale d'Abruzzo)
+      const leafPalette = [
+        { fill: '#3f6b36', vein: '#233d1e' }, // Verde bosco intenso
+        { fill: '#55823b', vein: '#2f4a20' }, // Verde foglia naturale
+        { fill: '#6b8e4e', vein: '#3c522a' }, // Verde muschio morbido
+        { fill: '#5e7337', vein: '#33401c' }, // Verde oliva montano
+        { fill: '#4a7c44', vein: '#264223' }  // Verde abete / salvia scuro
+      ];
+
+      function resizeCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      class Leaf {
+        constructor(slotIndex, totalSlots) {
+          this.slotIndex = slotIndex;
+          this.totalSlots = totalSlots;
+          this.initDistributed(slotIndex, totalSlots);
+        }
+
+        // Distribuisce ogni foglia in una propria fascia orizzontale e quota verticale
+        // per evitare qualsiasi effetto "gruppo" o ammassamento fin dal primo istante
+        initDistributed(slotIndex, totalSlots) {
+          const laneWidth = (width + 60) / totalSlots;
+          const jitterX = (Math.random() - 0.5) * (laneWidth * 0.55);
+          this.x = -30 + slotIndex * laneWidth + laneWidth * 0.5 + jitterX;
+
+          // Quote verticali equamente sfalsate lungo tutta l'altezza + margine superiore
+          const verticalSpan = height + 160;
+          const stepY = verticalSpan / totalSlots;
+          // Sequenza pseudo-casuale ma garantita distante tra foglie vicine
+          const shuffledSlot = (slotIndex * 7 + Math.floor(totalSlots / 2)) % totalSlots;
+          this.y = -110 + shuffledSlot * stepY + (Math.random() - 0.5) * (stepY * 0.35);
+
+          this.configureAppearance();
+        }
+
+        // Quando esce in basso, rientra dall'alto mantenendo la sua corsia distanziata
+        respawnAtTop() {
+          const laneWidth = (width + 60) / this.totalSlots;
+          const jitterX = (Math.random() - 0.5) * (laneWidth * 0.65);
+          this.x = -30 + this.slotIndex * laneWidth + laneWidth * 0.5 + jitterX;
+          this.y = -35 - Math.random() * 65;
+          this.configureAppearance();
+        }
+
+        configureAppearance() {
+          this.size = 10 + Math.random() * 9; // Dimensione delicata e naturale
+          this.speedY = 0.52 + Math.random() * 0.42; // Velocità costante e dolce
+          this.windDrift = 0.14 + Math.random() * 0.22; // Leggera brezza costante
+          this.swaySpeed = 0.01 + Math.random() * 0.012;
+          this.swayOffset = (this.slotIndex * 1.37) + Math.random() * Math.PI;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.02;
+          this.flipSpeed = 0.012 + Math.random() * 0.015;
+          this.flipPhase = Math.random() * Math.PI;
+          this.type = this.slotIndex % 2 === 0 ? 'beech' : 'maple';
+          this.colors = leafPalette[this.slotIndex % leafPalette.length];
+          this.opacity = 0.78 + Math.random() * 0.18;
+        }
+
+        update(time) {
+          this.y += this.speedY;
+          this.x += this.windDrift + Math.sin(time * this.swaySpeed + this.swayOffset) * 0.48;
+          this.rotation += this.rotationSpeed;
+          this.flipPhase += this.flipSpeed;
+
+          if (this.x > width + 45) {
+            this.x = -35;
+          } else if (this.x < -45) {
+            this.x = width + 35;
+          }
+
+          if (this.y > height + 45) {
+            this.respawnAtTop();
+          }
+        }
+
+        draw(ctx) {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          // Leggero effetto 3D di rotazione della foglia nell'aria
+          const scaleX = 0.58 + 0.42 * Math.abs(Math.cos(this.flipPhase));
+          ctx.scale(scaleX, 1);
+          ctx.globalAlpha = this.opacity;
+
+          const s = this.size;
+          ctx.fillStyle = this.colors.fill;
+          ctx.strokeStyle = this.colors.vein;
+          ctx.lineWidth = 1.1;
+
+          if (this.type === 'beech') {
+            // Foglia di faggio ovale appuntita con nervature disegnate
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.bezierCurveTo(s * 0.85, -s * 0.45, s * 0.85, s * 0.45, 0, s);
+            ctx.bezierCurveTo(-s * 0.85, s * 0.45, -s * 0.85, -s * 0.45, 0, -s);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Picciolo e nervatura centrale
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 0.85);
+            ctx.lineTo(0, s * 1.32);
+            // Nervature laterali
+            ctx.moveTo(0, -s * 0.35);
+            ctx.lineTo(s * 0.42, -s * 0.55);
+            ctx.moveTo(0, 0.05 * s);
+            ctx.lineTo(-s * 0.48, -s * 0.2);
+            ctx.moveTo(0, s * 0.4);
+            ctx.lineTo(s * 0.38, s * 0.15);
+            ctx.stroke();
+          } else {
+            // Foglia lobata (tipo acero / quercia) disegnata a mano
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 1.1);
+            ctx.lineTo(s * 0.32, -s * 0.45);
+            ctx.lineTo(s * 0.95, -s * 0.55);
+            ctx.lineTo(s * 0.55, 0.05 * s);
+            ctx.lineTo(s * 0.82, s * 0.48);
+            ctx.lineTo(0, s * 0.85);
+            ctx.lineTo(-s * 0.82, s * 0.48);
+            ctx.lineTo(-s * 0.55, 0.05 * s);
+            ctx.lineTo(-s * 0.95, -s * 0.55);
+            ctx.lineTo(-s * 0.32, -s * 0.45);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Picciolo e nervature principali
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 0.9);
+            ctx.lineTo(0, s * 1.3);
+            ctx.moveTo(0, s * 0.1);
+            ctx.lineTo(s * 0.72, -s * 0.42);
+            ctx.moveTo(0, s * 0.1);
+            ctx.lineTo(-s * 0.72, -s * 0.42);
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+      }
+
+      function setupLeaves() {
+        resizeCanvas();
+        // Poche foglie ben distanziate: 9 su mobile, 14 su schermi più grandi
+        const count = width < 640 ? 9 : 14;
+        leaves = Array.from({ length: count }, (_, idx) => new Leaf(idx, count));
+      }
+
+      let frameTime = 0;
+      function animate() {
+        frameTime += 1;
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < leaves.length; i++) {
+          leaves[i].update(frameTime);
+          leaves[i].draw(ctx);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', () => {
+        const prevWidth = width;
+        resizeCanvas();
+        if (Math.abs(width - prevWidth) > 120) {
+          setupLeaves();
+        }
+      });
+
+      window.addEventListener('load', () => {
+        setupLeaves();
+        animate();
+      });
+    })();
+
+    /**
+     * 2. PREDISPOSIZIONE PWA (MANIFEST DINAMICO + PROMPT INSTALLAZIONE)
+     * Genera automaticamente il manifest JSON di WikiScanno e gestisce
+     * l'evento beforeinstallprompt senza errori se testato in locale.
+     */
+    (function setupPwaExperience() {
+      // Creazione Manifest Web App inline per renderlo subito riconoscibile
+      const manifestData = {
+        name: "WikiScanno",
+        short_name: "WikiScanno",
+        description: "Storia, foto, indicazioni, meme e community di Scanno.",
+        start_url: "./index.html",
+        display: "standalone",
+        background_color: "#462a1b",
+        theme_color: "#3b2316",
+        orientation: "portrait-primary",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23462a1b'/%3E%3Cpath d='M96 146C96 146 52 118 52 90C52 76 62 66 74 66C83 66 90 71 96 80C102 71 109 66 118 66C130 66 140 76 140 90C140 118 96 146 96 146Z' fill='%2338bdf8'/%3E%3C/svg%3E",
+            sizes: "192x192",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+
+      try {
+        const stringManifest = JSON.stringify(manifestData);
+        const blob = new Blob([stringManifest], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(blob);
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'manifest';
+        linkEl.href = manifestURL;
+        document.head.appendChild(linkEl);
+      } catch (err) {
+        console.warn('Manifest dinamico non supportato in questo contesto:', err);
+      }
+
+      // Gestione pulsante Installa App
+      let deferredPrompt = null;
+      const installBtn = document.getElementById('installPwaBtn');
+      const toast = document.getElementById('pwaToast');
+      const closeToastBtn = document.getElementById('closeToastBtn');
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+
+      if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+          if (deferredPrompt) {
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+          } else if (toast) {
+            toast.classList.remove('hidden');
+          }
+        });
+      }
+
+      if (closeToastBtn && toast) {
+        closeToastBtn.addEventListener('click', () => {
+          toast.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
